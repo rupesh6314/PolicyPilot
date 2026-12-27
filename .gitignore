@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.local
+backend/uploads/*
+!backend/uploads/.gitkeep
+frontend/dist/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Personal reference walkthrough (do not push to GitHub)
+docs/codebase-walkthrough.md
+docs/codebase-walkthrough.pdf

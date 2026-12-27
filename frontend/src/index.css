@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Live Import Progress Animations */
+@keyframes stripe-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+.progress-remaining-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #e2e8f0,
+    #e2e8f0 7px,
+    #f1f5f9 7px,
+    #f1f5f9 14px
+  );
+  background-size: 28px 28px;
+}
+
+.progress-remaining-stripes.is-animating {
+  animation: stripe-scroll 0.9s linear infinite;
+}
+
+@keyframes flow-dot-move {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+.flow-dot {
+  animation: flow-dot-move 1.25s ease-in-out infinite;
+}
+
+.flow-dot-delay {
+  animation: flow-dot-move 1.25s ease-in-out 0.6s infinite;
+}
+
+@keyframes batch-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.batch-slide-in {
+  animation: batch-slide-in 0.28s ease-out forwards;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+.step-pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
