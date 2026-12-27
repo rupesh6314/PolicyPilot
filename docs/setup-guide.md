@@ -1,8 +1,8 @@
-# PolicyPilot — Setup, Operations & Deployment Guide
+# PolicyPilot — Setup & Operations Guide
 
 ## Prerequisites
 - **Node.js** `>= 20` (verified on `v22.13.1`)
-- **MongoDB** `>= 6` running locally on `127.0.0.1:27017` (or MongoDB Atlas URI)
+- **MongoDB** `>= 6` running locally on `127.0.0.1:27017`
 - **npm** `>= 10`
 
 ## Environment Configuration

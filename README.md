@@ -17,7 +17,7 @@ It delivers normalized policy data management, non-blocking CSV/XLSX bulk import
 - [System Architecture](docs/architecture.md)
 - [MongoDB Database Schema](docs/database-schema.md)
 - [API Documentation](docs/api-documentation.md)
-- [Setup & Deployment Guide](docs/setup-guide.md)
+- [Setup Guide](docs/setup-guide.md)
 
 ---
 
@@ -37,12 +37,10 @@ It delivers normalized policy data management, non-blocking CSV/XLSX bulk import
 ## Prerequisites
 
 - **Node.js** `>= 20` (tested on `v22.13.1`)
-- **MongoDB** `>= 6` running locally on `127.0.0.1:27017` (or a **MongoDB Atlas** `mongodb+srv://...` URI for cloud deployment)
+- **MongoDB** `>= 6` running locally on `127.0.0.1:27017`
 - **npm** `>= 10`
 
-> **Local vs. Cloud MongoDB:**
-> - **Local development:** Local MongoDB (`mongodb://127.0.0.1:27017/policypilot`) works out of the box.
-> - **Cloud deployment (Render / Railway / Vercel):** Create a free **MongoDB Atlas M0** cluster and set `MONGODB_URI` in your host's environment variables. **Never commit `.env` or real database credentials to Git.**
+> **Note:** Never commit `.env` or real database credentials to Git.
 
 ---
 
@@ -55,7 +53,7 @@ copy .env.example .env      # (Linux/macOS: cp .env.example .env)
 npm install
 ```
 Edit `backend/.env` and set:
-- `MONGODB_URI` — your local MongoDB or MongoDB Atlas connection string
+- `MONGODB_URI` — your MongoDB connection string (default: `mongodb://127.0.0.1:27017/policypilot`)
 - `JWT_SECRET` — a strong random secret (minimum 32 characters)
 - `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` — Admin login account
 - `SEED_OPERATOR_EMAIL` / `SEED_OPERATOR_PASSWORD` — Operator login account
@@ -201,18 +199,6 @@ Restart your production backend with `ecosystem.config.js` so the threshold retu
 2. Drag-and-drop your `.csv` / `.xlsx` / `.xls` file → inspect preview & column mapping (nothing is saved to MongoDB yet).
 3. Click **Confirm & Start Worker Import** and watch the real-time SSE progress stepper, multi-segment bar (`Inserted`, `Duplicates`, `Failed`, `Left to Insert`), `File → Worker → MongoDB` flow diagram, `Live Batch Feed` (all batches scrollable), and 6-collection counters.
 4. Re-upload the same file to verify idempotent duplicate prevention (`0` new policies inserted, all existing policies counted as duplicates skipped).
-
----
-
-## Deploying Online (PM2 + Cloud Hosting)
-
-- **VPS / Cloud VM (AWS EC2, DigitalOcean, Azure VM):** Run `pm2 start ecosystem.config.js`, `pm2 save`, and `pm2 startup`.
-- **Render / Railway / Docker:** Set the backend **Start Command** to:
-  ```bash
-  npx pm2-runtime start ecosystem.config.js
-  ```
-  and set `CPU_MONITOR_MODE=process` on shared container hosts so CPU measurement tracks your Node.js process cleanly.
-- Set `MONGODB_URI` to your **MongoDB Atlas** URL, `JWT_SECRET` to a strong secret, and `CORS_ORIGIN` to your live frontend domain.
 
 ---
 
