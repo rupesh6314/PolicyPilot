@@ -75,6 +75,27 @@ npm install
 
 ## How to Run the Application
 
+### Option 1 — Docker Compose (Recommended, All Services Together)
+Requires **Docker Desktop** running. Starts **MongoDB**, **Backend (under PM2)**, and **Frontend (Nginx)** with one command:
+
+```powershell
+copy .env.example .env      # (Linux/macOS: cp .env.example .env) — customize secrets
+docker compose up --build -d
+```
+
+Check container status and logs:
+```powershell
+docker compose ps
+docker compose logs -f backend
+```
+
+Stop the stack (data stays safe in the `mongo_data` volume):
+```powershell
+docker compose down
+```
+
+### Option 2 — Local Node.js Development
+
 Open **two terminals** (one for backend, one for frontend).
 
 ### Terminal 1 — Backend (`backend/`)

@@ -1,0 +1,77 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: policypilot-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "${MONGO_HOST_PORT:-27018}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: policypilot-backend
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 5000
+      MONGODB_URI: mongodb://mongo:27017/${MONGO_DB_NAME:-policypilot}
+      JWT_SECRET: ${JWT_SECRET:-change-this-to-a-long-random-secret-key-min-32-chars}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      SSE_TOKEN_EXPIRES_IN: ${SSE_TOKEN_EXPIRES_IN:-120s}
+      SEED_ON_STARTUP: ${SEED_ON_STARTUP:-true}
+      SEED_ADMIN_NAME: ${SEED_ADMIN_NAME:-System Administrator}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@policypilot.local}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-ChangeMeAdmin123!}
+      SEED_OPERATOR_NAME: ${SEED_OPERATOR_NAME:-Operations Analyst}
+      SEED_OPERATOR_EMAIL: ${SEED_OPERATOR_EMAIL:-operator@policypilot.local}
+      SEED_OPERATOR_PASSWORD: ${SEED_OPERATOR_PASSWORD:-ChangeMeOperator123!}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:5000,http://127.0.0.1:5000}
+      UPLOAD_MAX_MB: ${UPLOAD_MAX_MB:-25}
+      IMPORT_BATCH_SIZE: ${IMPORT_BATCH_SIZE:-100}
+      CPU_MONITOR_ENABLED: ${CPU_MONITOR_ENABLED:-true}
+      CPU_MONITOR_MODE: ${CPU_MONITOR_MODE:-system}
+      CPU_THRESHOLD_PERCENT: ${CPU_THRESHOLD_PERCENT:-70}
+      CPU_CHECK_INTERVAL_MS: ${CPU_CHECK_INTERVAL_MS:-5000}
+      CPU_RESTART_COOLDOWN_MS: ${CPU_RESTART_COOLDOWN_MS:-60000}
+      CPU_CONSECUTIVE_BREACHES: ${CPU_CONSECUTIVE_BREACHES:-1}
+      CPU_AUTO_RESTART: ${CPU_AUTO_RESTART:-true}
+      CPU_HISTORY_LIMIT: ${CPU_HISTORY_LIMIT:-120}
+      SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
+      SCHEDULER_POLL_INTERVAL_MS: ${SCHEDULER_POLL_INTERVAL_MS:-5000}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Asia/Kolkata}
+      TZ: ${DEFAULT_TIMEZONE:-Asia/Kolkata}
+      SCHEDULER_STALE_LOCK_MS: ${SCHEDULER_STALE_LOCK_MS:-120000}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-900000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-600}
+    ports:
+      - "${BACKEND_PORT:-5000}:5000"
+    volumes:
+      - backend_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: policypilot-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
+volumes:
+  mongo_data:
+  backend_uploads:
