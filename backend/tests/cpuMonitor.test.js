@@ -7,7 +7,7 @@ require("../src/models");
 
 const TEST_DB_URI = process.env.TEST_MONGODB_URI || "mongodb://127.0.0.1:27017/policypilot_test";
 
-describe("CPU Monitor Service (Task 2.1 — controlled test without real CPU stress)", () => {
+describe("CPU Monitor Service (controlled test without real CPU stress)", () => {
   before(async () => {
     await mongoose.connect(TEST_DB_URI, { serverSelectionTimeoutMS: 8000 });
   });

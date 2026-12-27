@@ -30,7 +30,7 @@ describe("Normalization & Date Utilities", () => {
     assert.equal(normalizePhone(""), null);
   });
 
-  it("cleans malformed assessment ZIP codes", () => {
+  it("cleans partially masked ZIP codes", () => {
     assert.equal(normalizeZip("27104-____"), "27104");
     assert.equal(normalizeZip("27101-3843"), "27101-3843");
     assert.equal(normalizeZip("  "), null);
@@ -76,7 +76,7 @@ describe("Normalization & Date Utilities", () => {
     assert.equal(getPolicyExpiryStatus("2027-06-01", now), "Active");
   });
 
-  it("auto-detects assessment CSV column mapping", () => {
+  it("auto-detects standard CSV column mapping", () => {
     const headers = ["agent", "firstname", "email", "policy_number", "company_name", "category_name"];
     const mapping = autoDetectColumnMapping(headers);
     assert.deepEqual(getMissingRequiredFields(mapping), []);

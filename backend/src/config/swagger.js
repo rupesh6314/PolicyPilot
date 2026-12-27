@@ -84,11 +84,11 @@ const openApiSpec = {
       },
     },
     "/import/mapping/default": {
-      get: { tags: ["Import (Task 1.2)"], summary: "Get default CSV-to-DB field mapping definitions", responses: { 200: { description: "Default field definitions" } } },
+      get: { tags: ["Import"], summary: "Get default CSV-to-DB field mapping definitions", responses: { 200: { description: "Default field definitions" } } },
     },
     "/import/preview": {
       post: {
-        tags: ["Import (Task 1.2)"],
+        tags: ["Import"],
         summary: "Preview spreadsheet headers, sample rows, and auto-detected column mapping (Admin only)",
         requestBody: {
           required: true,
@@ -99,7 +99,7 @@ const openApiSpec = {
     },
     "/import": {
       post: {
-        tags: ["Import (Task 1.2)"],
+        tags: ["Import"],
         summary: "Upload CSV/XLSX and process into MongoDB using Worker Threads (Admin only)",
         requestBody: {
           required: true,
@@ -119,14 +119,14 @@ const openApiSpec = {
       },
     },
     "/import/jobs": {
-      get: { tags: ["Import (Task 1.2)"], summary: "List import job history", responses: { 200: { description: "Paginated jobs" } } },
+      get: { tags: ["Import"], summary: "List import job history", responses: { 200: { description: "Paginated jobs" } } },
     },
     "/import/jobs/export": {
-      get: { tags: ["Import (Task 1.2)"], summary: "Export import job summaries as CSV (Admin only)", responses: { 200: { description: "text/csv download" } } },
+      get: { tags: ["Import"], summary: "Export import job summaries as CSV (Admin only)", responses: { 200: { description: "text/csv download" } } },
     },
     "/import/jobs/{id}": {
       get: {
-        tags: ["Import (Task 1.2)"],
+        tags: ["Import"],
         summary: "Get import job summary and error report",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
         responses: { 200: { description: "Job details" } },
@@ -134,7 +134,7 @@ const openApiSpec = {
     },
     "/import/jobs/{id}/progress": {
       get: {
-        tags: ["Import (Task 1.2)"],
+        tags: ["Import"],
         summary: "Live Server-Sent Events (SSE) progress stream for import job",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
         responses: { 200: { description: "text/event-stream" } },
@@ -142,7 +142,7 @@ const openApiSpec = {
     },
     "/policies/search": {
       get: {
-        tags: ["Policies (Task 1.3 & 1.4)"],
+        tags: ["Policies"],
         summary: "Find policies by username (email identifier) or optional firstName",
         parameters: [
           { name: "username", in: "query", required: true, schema: { type: "string" } },
@@ -153,7 +153,7 @@ const openApiSpec = {
     },
     "/policies/aggregate/users": {
       get: {
-        tags: ["Policies (Task 1.3 & 1.4)"],
+        tags: ["Policies"],
         summary: "Aggregated policy information per user via MongoDB Aggregation Pipeline",
         parameters: [
           { name: "search", in: "query", schema: { type: "string" } },
@@ -167,23 +167,23 @@ const openApiSpec = {
       },
     },
     "/policies/aggregate/users/export": {
-      get: { tags: ["Policies (Task 1.3 & 1.4)"], summary: "Export user-wise policy aggregation report as CSV (Admin only)", responses: { 200: { description: "text/csv download" } } },
+      get: { tags: ["Policies"], summary: "Export user-wise policy aggregation report as CSV (Admin only)", responses: { 200: { description: "text/csv download" } } },
     },
     "/policies/analytics/summary": {
-      get: { tags: ["Policies (Task 1.3 & 1.4)"], summary: "Dashboard KPIs, expiry breakdown, and distributions", responses: { 200: { description: "Analytics summary" } } },
+      get: { tags: ["Policies"], summary: "Dashboard KPIs, expiry breakdown, and distributions", responses: { 200: { description: "Analytics summary" } } },
     },
     "/policies/filters/options": {
-      get: { tags: ["Policies (Task 1.3 & 1.4)"], summary: "Distinct carriers, categories, agents, and states for filter dropdowns", responses: { 200: { description: "Filter option lists" } } },
+      get: { tags: ["Policies"], summary: "Distinct carriers, categories, agents, and states for filter dropdowns", responses: { 200: { description: "Filter option lists" } } },
     },
     "/policies/export": {
-      get: { tags: ["Policies (Task 1.3 & 1.4)"], summary: "Export filtered policies as CSV (Admin only)", responses: { 200: { description: "text/csv download" } } },
+      get: { tags: ["Policies"], summary: "Export filtered policies as CSV (Admin only)", responses: { 200: { description: "text/csv download" } } },
     },
     "/policies": {
-      get: { tags: ["Policies (Task 1.3 & 1.4)"], summary: "Paginated and filtered policy listing", responses: { 200: { description: "Policy list" } } },
+      get: { tags: ["Policies"], summary: "Paginated and filtered policy listing", responses: { 200: { description: "Policy list" } } },
     },
     "/policies/{id}": {
       get: {
-        tags: ["Policies (Task 1.3 & 1.4)"],
+        tags: ["Policies"],
         summary: "Get single policy details",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
         responses: { 200: { description: "Policy detail" } },
@@ -204,20 +204,20 @@ const openApiSpec = {
       },
     },
     "/system/health": {
-      get: { tags: ["System Monitoring (Task 2.1)"], summary: "Public health check", security: [], responses: { 200: { description: "Healthy" } } },
+      get: { tags: ["System Monitoring"], summary: "Public health check", security: [], responses: { 200: { description: "Healthy" } } },
     },
     "/system/metrics": {
-      get: { tags: ["System Monitoring (Task 2.1)"], summary: "Real-time CPU metrics, threshold, memory, and history", responses: { 200: { description: "CPU metrics" } } },
+      get: { tags: ["System Monitoring"], summary: "Real-time CPU metrics, threshold, memory, and history", responses: { 200: { description: "CPU metrics" } } },
     },
     "/system/metrics/stream": {
-      get: { tags: ["System Monitoring (Task 2.1)"], summary: "Live SSE stream of CPU metrics", responses: { 200: { description: "text/event-stream" } } },
+      get: { tags: ["System Monitoring"], summary: "Live SSE stream of CPU metrics", responses: { 200: { description: "text/event-stream" } } },
     },
     "/system/restarts": {
-      get: { tags: ["System Monitoring (Task 2.1)"], summary: "Restart trigger event history", responses: { 200: { description: "Restart history" } } },
+      get: { tags: ["System Monitoring"], summary: "Restart trigger event history", responses: { 200: { description: "Restart history" } } },
     },
     "/messages/schedule": {
       post: {
-        tags: ["Scheduled Messages (Task 2.2)"],
+        tags: ["Scheduled Messages"],
         summary: "Schedule a message for future insertion into MongoDB",
         requestBody: {
           required: true,
@@ -240,14 +240,14 @@ const openApiSpec = {
       },
     },
     "/messages/scheduled": {
-      get: { tags: ["Scheduled Messages (Task 2.2)"], summary: "List scheduled jobs", responses: { 200: { description: "Scheduled jobs" } } },
+      get: { tags: ["Scheduled Messages"], summary: "List scheduled jobs", responses: { 200: { description: "Scheduled jobs" } } },
     },
     "/messages": {
-      get: { tags: ["Scheduled Messages (Task 2.2)"], summary: "List executed messages inserted into MongoDB", responses: { 200: { description: "Inserted messages" } } },
+      get: { tags: ["Scheduled Messages"], summary: "List executed messages inserted into MongoDB", responses: { 200: { description: "Inserted messages" } } },
     },
     "/messages/scheduled/{id}/cancel": {
       patch: {
-        tags: ["Scheduled Messages (Task 2.2)"],
+        tags: ["Scheduled Messages"],
         summary: "Cancel a Pending scheduled job",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
         responses: { 200: { description: "Cancelled" } },
@@ -255,7 +255,7 @@ const openApiSpec = {
     },
     "/messages/scheduled/{id}/retry": {
       post: {
-        tags: ["Scheduled Messages (Task 2.2)"],
+        tags: ["Scheduled Messages"],
         summary: "Retry a Failed or Cancelled scheduled job",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
         responses: { 200: { description: "Queued for retry" } },

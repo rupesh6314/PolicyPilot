@@ -31,7 +31,7 @@ function normalizePhone(value) {
 function normalizeZip(value) {
   const cleaned = cleanText(value);
   if (!cleaned) return null;
-  // Assessment CSV has 3 entries like "27104-____"
+  // Handle partially masked ZIP entries like "27104-____"
   const partialZip = cleaned.match(/^(\d{5})-_+$/);
   if (partialZip) return partialZip[1];
   return cleaned;

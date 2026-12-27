@@ -13,7 +13,7 @@ Copy `backend/.env.example` to `backend/.env` and update:
 - `SEED_OPERATOR_EMAIL` / `SEED_OPERATOR_PASSWORD` — operator credentials for `npm run seed:auth`
 - `CORS_ORIGIN` — frontend origin(s), comma-separated (e.g. `http://localhost:5173`)
 
-### CPU Monitoring Settings (`Task 2.1`)
+### CPU Monitoring Settings
 - `CPU_MONITOR_MODE=system` (`system` uses `os.cpus()` tick deltas; `process` uses `process.cpuUsage()` normalized by core count)
 - `CPU_THRESHOLD_PERCENT=70`
 - `CPU_CHECK_INTERVAL_MS=5000`
@@ -21,7 +21,7 @@ Copy `backend/.env.example` to `backend/.env` and update:
 - `CPU_CONSECUTIVE_BREACHES=1` (increase to `2` or `3` in noisy production hosts if desired)
 - `CPU_AUTO_RESTART=true` (executes `process.exit(1)` **only** when managed by PM2; standalone mode logs `simulated_not_pm2_managed` honestly)
 
-### Scheduler Settings (`Task 2.2`)
+### Scheduler Settings
 - `DEFAULT_TIMEZONE=Asia/Kolkata`
 - `SCHEDULER_POLL_INTERVAL_MS=5000`
 - `SCHEDULER_STALE_LOCK_MS=120000` (stale `Processing` jobs recovered on server restart)
@@ -36,10 +36,10 @@ npx pm2 logs policypilot-api
 npx pm2 stop policypilot-api
 ```
 
-## Importing the Assessment Dataset
+## Importing a Policy Dataset
 1. Log in as **Admin** in the frontend (`http://localhost:5173`).
 2. Navigate to **Data Import**.
-3. Drag and drop `data-sheet - Node js Assesment (2) (1).csv`.
+3. Drag and drop your insurance policy CSV or Excel file.
 4. Inspect the 28-column preview and auto-detected column mapping.
 5. Click **Confirm & Start Worker Import** and watch real-time Worker Thread progress via SSE.
 6. Re-uploading the same file verifies idempotent duplicate handling (`0` inserted, `1,198` duplicates skipped).

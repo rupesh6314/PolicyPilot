@@ -169,7 +169,7 @@ describe("PolicyPilot Full API & Scheduler Integration Suite", () => {
     assert.match(job.failureReason, /Missing required column/i);
   });
 
-  it("searches policies by username/email including zero-policy & missing users (Task 1.3)", async () => {
+  it("searches policies by username/email including zero-policy & missing users", async () => {
     await models.User.create({ firstName: "NoPolicy", email: "empty@example.com" });
 
     const hit = await request(app)
@@ -195,7 +195,7 @@ describe("PolicyPilot Full API & Scheduler Integration Suite", () => {
     assert.equal(bad.status, 400);
   });
 
-  it("aggregates policies per user strictly inside MongoDB (Task 1.4)", async () => {
+  it("aggregates policies per user strictly inside MongoDB", async () => {
     const res = await request(app)
       .get("/api/policies/aggregate/users?sortBy=totalPolicies&sortDir=desc")
       .set("Authorization", `Bearer ${operatorToken}`);
@@ -207,7 +207,7 @@ describe("PolicyPilot Full API & Scheduler Integration Suite", () => {
     assert.equal(zeroUser.totalPolicies, 0);
   });
 
-  it("schedules, recovers, prevents duplicates, cancels, and retries messages (Task 2.2)", async () => {
+  it("schedules, recovers, prevents duplicates, cancels, and retries messages", async () => {
     const past = await request(app)
       .post("/api/messages/schedule")
       .set("Authorization", `Bearer ${operatorToken}`)

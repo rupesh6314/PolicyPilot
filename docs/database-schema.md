@@ -25,7 +25,7 @@ erDiagram
 
 ---
 
-## 2. Six Mandatory Assessment Collections
+## 2. Core Insurance Entity Collections
 
 ### A. `agents` (`Agent`)
 | Field | Type | Constraints / Notes |
@@ -65,7 +65,7 @@ erDiagram
 | Field | Type | Constraints / Notes |
 |---|---|---|
 | `_id` | `ObjectId` | PK |
-| `category_name` | `String` | Required, trimmed (exact assessment field name) |
+| `category_name` | `String` | Required, trimmed |
 | `categoryKey` | `String` | **Unique index**, lowercase normalized |
 | `createdAt`, `updatedAt` | `Date` | Mongoose timestamps |
 
@@ -73,7 +73,7 @@ erDiagram
 | Field | Type | Constraints / Notes |
 |---|---|---|
 | `_id` | `ObjectId` | PK |
-| `company_name` | `String` | Required, trimmed (exact assessment field name) |
+| `company_name` | `String` | Required, trimmed |
 | `companyKey` | `String` | **Unique index**, lowercase normalized |
 | `createdAt`, `updatedAt` | `Date` | Mongoose timestamps |
 

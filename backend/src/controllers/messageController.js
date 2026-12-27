@@ -14,7 +14,7 @@ const scheduleSchema = z.object({
   timezone: z.string().trim().optional(),
 });
 
-// Mandatory Task 2.2: POST /api/messages/schedule
+// POST /api/messages/schedule
 async function scheduleMessage(req, res, next) {
   try {
     const parsed = scheduleSchema.parse(req.body);

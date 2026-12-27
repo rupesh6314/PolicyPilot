@@ -268,7 +268,7 @@ export function SettingsPage() {
             </div>
             <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
               <div className="mb-1 flex items-center gap-1.5 font-semibold text-slate-800">
-                <Server className="h-3.5 w-3.5" /> CPU Monitor (Task 2.1)
+                <Server className="h-3.5 w-3.5" /> CPU Monitor
               </div>
               <p>Mode: <strong>{health?.cpuMonitor?.mode || "system"}</strong></p>
               <p>Threshold: <strong>{health?.cpuMonitor?.threshold ?? 70}%</strong></p>
@@ -276,7 +276,7 @@ export function SettingsPage() {
             </div>
             <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
               <div className="mb-1 flex items-center gap-1.5 font-semibold text-slate-800">
-                <Clock className="h-3.5 w-3.5" /> Scheduler (Task 2.2)
+                <Clock className="h-3.5 w-3.5" /> Scheduler
               </div>
               <p>Enabled: <strong>{health?.scheduler?.enabled ? "Yes" : "No"}</strong></p>
               <p>Default TZ: <code className="font-mono">{health?.scheduler?.defaultTimezone || "Asia/Kolkata"}</code></p>

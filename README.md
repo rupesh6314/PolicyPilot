@@ -2,7 +2,7 @@
 
 PolicyPilot is a production-minded full-stack insurance operations platform built with **Node.js, Express, MongoDB/Mongoose, Worker Threads, PM2, React, TypeScript, Vite, Tailwind CSS, Recharts, and TanStack Query**.
 
-It implements every mandatory assessment requirement — plus JWT authentication & RBAC, a Hybrid animated live SSE import progress tracker, live CPU monitoring charts, audit logging, CSV exports, policy expiry insights, advanced filtering, and Swagger/OpenAPI documentation.
+It delivers normalized policy data management, non-blocking CSV/XLSX bulk imports with live SSE batch progress, fast email/username policy search, server-side MongoDB aggregations, real-time CPU monitoring with PM2 automatic restarts, durable scheduled message execution, JWT authentication & RBAC, audit logging, CSV exports, policy expiry insights, and interactive Swagger/OpenAPI documentation.
 
 ---
 
@@ -21,16 +21,16 @@ It implements every mandatory assessment requirement — plus JWT authentication
 
 ---
 
-## Mandatory Assessment Requirements Coverage
+## Core Platform Capabilities
 
-| Requirement | Implementation | Endpoint / File |
+| Capability | Implementation | Endpoint / File |
 |---|---|---|
-| **1.1 Six Separate Collections** | Normalized Mongoose schemas with `ObjectId` refs, unique lookup keys & compound indexes | `backend/src/models/` |
-| **1.2 Excel/CSV Upload via Worker Threads** | Non-blocking Worker Thread with chunked `bulkWrite`, deduplication, validation error reporting & animated live SSE batch progress (`Inserted`, `Left to Insert`, `Duplicates`, `Failed`, `records/sec`, `ETA`) | `POST /api/import`, `POST /api/import/preview`, `GET /api/import/jobs/:id/progress` |
-| **1.3 Policy Search by Username** | Normalized lowercase `email` as username identifier (documented since CSV has no `username` column); optional `searchBy=firstName` | `GET /api/policies/search?username=<email>` |
-| **1.4 User-Wise Policy Aggregation** | 100% server-side MongoDB Aggregation Pipeline (`$lookup`, `$unwind`, `$group`, `$project`, `$sort`, `$facet`) | `GET /api/policies/aggregate/users` |
-| **2.1 Real-Time CPU Monitoring & 70% Restart** | Continuous interval tick-delta calculation (`os.cpus()` & `process.cpuUsage()`), Mongo-hydrated 60s anti-loop cooldown, `SystemRestart` logging & PM2 auto-restart | `GET /api/system/health`, `/metrics`, `/metrics/stream`, `/restarts`, `backend/ecosystem.config.js` |
-| **2.2 Scheduled Message Insertion** | Durable `scheduled_jobs` → atomic `findOneAndUpdate` claim → `messages` with unique sparse `scheduledJobId`, `Asia/Kolkata` default TZ, startup crash recovery, cancel & retry | `POST /api/messages/schedule`, `GET /api/messages/scheduled`, `GET /api/messages`, cancel & retry |
+| **Normalized Entity Schema** | Six separate Mongoose collections with `ObjectId` refs, unique lookup keys & compound indexes | `backend/src/models/` |
+| **Worker Thread Bulk Import** | Non-blocking CSV/XLSX processing with chunked `bulkWrite`, deduplication, row-level error reporting & animated live SSE batch progress (`Inserted`, `Left to Insert`, `Duplicates`, `Failed`, `records/sec`, `ETA`) | `POST /api/import`, `POST /api/import/preview`, `GET /api/import/jobs/:id/progress` |
+| **Policy Lookup by Username** | Fast indexed lookup using normalized lowercase `email` (optional `searchBy=firstName`) with populated carrier, category, account & agent | `GET /api/policies/search?username=<email>` |
+| **User-Wise Policy Aggregation** | 100% server-side MongoDB Aggregation Pipeline (`$lookup`, `$unwind`, `$group`, `$project`, `$sort`, `$facet`) | `GET /api/policies/aggregate/users` |
+| **CPU Monitoring & Auto-Restart** | Continuous interval tick-delta calculation (`os.cpus()` & `process.cpuUsage()`), Mongo-hydrated 60s anti-loop cooldown, `SystemRestart` logging & PM2 auto-restart at 70% | `GET /api/system/health`, `/metrics`, `/metrics/stream`, `/restarts`, `backend/ecosystem.config.js` |
+| **Durable Message Scheduler** | `scheduled_jobs` → atomic `findOneAndUpdate` claim → `messages` with unique sparse `scheduledJobId`, `Asia/Kolkata` default TZ, startup crash recovery, cancel & retry | `POST /api/messages/schedule`, `GET /api/messages/scheduled`, `GET /api/messages`, cancel & retry |
 
 ---
 
@@ -40,9 +40,9 @@ It implements every mandatory assessment requirement — plus JWT authentication
 - **MongoDB** `>= 6` running locally on `127.0.0.1:27017` (or a **MongoDB Atlas** `mongodb+srv://...` URI for cloud deployment)
 - **npm** `>= 10`
 
-> **Local vs. Online MongoDB:**
-> - **Running locally / GitHub submission:** Local MongoDB (`mongodb://127.0.0.1:27017/policypilot`) is all you need.
-> - **Deploying online (Render / Railway / Vercel):** Create a free **MongoDB Atlas M0** cluster and set `MONGODB_URI` in your host's environment variables. **Never commit `.env` or real database credentials to Git.**
+> **Local vs. Cloud MongoDB:**
+> - **Local development:** Local MongoDB (`mongodb://127.0.0.1:27017/policypilot`) works out of the box.
+> - **Cloud deployment (Render / Railway / Vercel):** Create a free **MongoDB Atlas M0** cluster and set `MONGODB_URI` in your host's environment variables. **Never commit `.env` or real database credentials to Git.**
 
 ---
 
@@ -96,7 +96,7 @@ npx pm2-runtime start ecosystem.config.js
 npm run start:pm2
 ```
 
-#### Option B — Standalone Dev Mode (NO Automatic Restart)
+#### Option B — Standalone Dev Mode (No Automatic Restart)
 ```powershell
 cd backend
 npm start
@@ -131,14 +131,14 @@ Verify PM2 mode by opening http://localhost:5000/api/system/health and checking:
 }
 ```
 
-### Where to Access Swagger UI (`POST /api/auth/login` → Authorize)
+### Using Swagger UI
 1. Open http://localhost:5000/api/docs (or http://localhost:5173/api/docs/).
 2. Expand **`POST /auth/login`** → **Try it out** → enter your seeded email/password → **Execute**.
 3. Copy the returned `token`, click **Authorize** (top right), paste it, and test any protected endpoint directly in the browser.
 
 ---
 
-## How to Test Every Assessment Requirement
+## Testing & Verification
 
 ### 1. Automated Unit & Integration Test Suite (~15–25s)
 Runs against an isolated database (`policypilot_test`) that is dropped cleanly afterward so your main database is untouched:
@@ -154,7 +154,7 @@ cd backend
 node --test tests/cpuMonitor.test.js
 ```
 
-### 2. Controlled Live PM2 Auto-Restart Test (Task 2.1 — Safe 5% Threshold)
+### 2. Controlled Live PM2 Auto-Restart Test (Safe 5% Threshold)
 Do **not** deliberately overload your production server to 70%+. Test real PM2 auto-restart safely using a temporary isolated instance on port **`5055`**, database **`policypilot_cpu_verify`**, and **`CPU_THRESHOLD_PERCENT=5`**:
 
 **Terminal 1 — Start isolated test instance under PM2:**
@@ -176,7 +176,7 @@ Start-Sleep -Seconds 6
 Invoke-RestMethod "http://localhost:5055/api/system/health" | ConvertTo-Json -Depth 4
 ```
 
-**Expected proof in Terminal 1 logs:**
+**Expected output in Terminal 1 logs:**
 1. `"Triggering PM2 controlled restart due to CPU threshold"` (`cpuUsage >= 5`, `pmId: "0"`)
 2. `PM2 log: App [policypilot-cpu-verify:0] exited with code [1]`
 3. `PM2 log: App [policypilot-cpu-verify:0] starting` → **`online`**
@@ -189,14 +189,14 @@ node -e "const m=require('./node_modules/mongoose'); m.connect('mongodb://127.0.
 ```
 Restart your production backend with `ecosystem.config.js` so the threshold returns to **`70%`**.
 
-### 3. Testing Scheduled Messages & Restart Recovery (Task 2.2)
+### 3. Testing Scheduled Messages & Restart Recovery
 1. Open http://localhost:5173/messages (or use `POST /api/messages/schedule`).
 2. Schedule a message **2 minutes in the future** (`Asia/Kolkata`).
 3. Confirm it appears immediately in **Scheduled Jobs Queue** as **`Pending`** and does **NOT** appear in **Inserted Messages** yet.
-4. *(Optional recovery proof):* Press `Ctrl+C` on the backend and restart it before (or after) the scheduled minute passes.
+4. *(Optional recovery check):* Press `Ctrl+C` on the backend and restart it before (or after) the scheduled minute passes.
 5. Once due, confirm status changes to **`Completed`** and the message is inserted **exactly once** into the `messages` collection.
 
-### 4. Testing CSV/XLSX Import & Live Progress (Task 1.2)
+### 4. Testing CSV/XLSX Import & Live Progress
 1. Sign in as **Admin** → open **Data Import** (`http://localhost:5173/import`).
 2. Drag-and-drop your `.csv` / `.xlsx` / `.xls` file → inspect preview & column mapping (nothing is saved to MongoDB yet).
 3. Click **Confirm & Start Worker Import** and watch the real-time SSE progress stepper, multi-segment bar (`Inserted`, `Duplicates`, `Failed`, `Left to Insert`), `File → Worker → MongoDB` flow diagram, `Live Batch Feed` (all batches scrollable), and 6-collection counters.
@@ -225,4 +225,4 @@ Restart your production backend with `ecosystem.config.js` so the threshold retu
 
 ---
 
-> **Note on Email Deduplication:** The provided assessment CSV contains **1,198 rows** and **1,149 unique emails** (47 emails appear 2–3 times with different `firstname`/`account_name` values). Per the requirement not to insert duplicate users, `users` are deduplicated strictly by normalized lowercase `email` while each `Policy` preserves `originalApplicantName` and `originalAccountName`. See [docs/dataset-analysis.md](docs/dataset-analysis.md) for full details.
+> **Note on Email Deduplication:** Imported customer records in `users` are deduplicated strictly by normalized lowercase `email` (serving as the unique username identifier) so multi-policy users are stored once. Each `Policy` document preserves `originalApplicantName` and `originalAccountName` for traceability. See [docs/dataset-analysis.md](docs/dataset-analysis.md) for full details.

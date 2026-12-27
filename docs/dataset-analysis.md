@@ -1,6 +1,6 @@
 # PolicyPilot — Dataset Analysis & Field Mapping
 
-**Source file:** `C:\Users\rupes\Downloads\data-sheet - Node js Assesment (2) (1).csv`
+**Source file:** Standard insurance policy CSV dataset
 **File size:** 350,539 bytes (~342 KB)
 **Total columns:** 28
 **Total data rows:** 1,198 (all rows have exactly 28 columns; 0 exact duplicate rows; 0 malformed row lengths)
@@ -16,8 +16,8 @@
 2. **Duplicate emails across rows (47 collisions):**
    - `email` has **1,149 unique case-insensitive values** across **1,198 rows** (`0` empty, `0` invalid format).
    - 45 emails appear twice; 2 emails appear three times (`eidac@hotmail.com`, `harryh@optonline.net`).
-   - *Important data anomaly:* In all 47 repeated-email groups, the rows carry different `firstname` and `account_name` values (characteristic of anonymized assessment datasets where synthetic email lists wrap around).
-   - **Decision:** Per the assessment requirement (*"The same user must not be inserted multiple times just because they have multiple policies"*), deduplicate the `users` collection strictly by normalized lowercase `email` (unique index). This yields **1,149 unique `User` documents** and **1,198 unique `Policy` documents** (with 45 users holding 2 policies and 2 users holding 3 policies). To prevent silent data loss, each `Policy` document preserves `originalApplicantName` / `originalAccountName` metadata when imported.
+   - *Important data anomaly:* In all 47 repeated-email groups, the rows carry different `firstname` and `account_name` values (characteristic of anonymized sample datasets where synthetic email lists wrap around).
+   - **Decision:** To ensure the same user is never inserted multiple times simply because they hold multiple policies, deduplicate the `users` collection strictly by normalized lowercase `email` (unique index). This yields **1,149 unique `User` documents** and **1,198 unique `Policy` documents** (with 45 users holding 2 policies and 2 users holding 3 policies). To prevent silent data loss, each `Policy` document preserves `originalApplicantName` / `originalAccountName` metadata when imported.
 3. **Policy numbers are strictly unique:**
    - `policy_number` has **1,198 unique values** across **1,198 rows** (`0` empty, `0` duplicates).
 4. **Quoted commas in CSV values:**
@@ -87,7 +87,7 @@
 
 ---
 
-## 4. Expected Post-Import Collection Counts (Full Assessment CSV)
+## 4. Expected Post-Import Collection Counts (Sample CSV)
 
 | Collection | Expected Documents |
 |---|---|

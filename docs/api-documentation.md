@@ -10,7 +10,7 @@ Interactive OpenAPI/Swagger UI will be served at `/api/docs` once Phase 2 is imp
 | `GET` | `/api/auth/me` | Any | Current authenticated user profile & role |
 | `POST` | `/api/auth/sse-token` | Any | Issue short-lived token (60s) for browser `EventSource` streams |
 
-## Data Import (Task 1.2)
+## Data Import
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
 | `POST` | `/api/import/preview` | Admin | Parse uploaded file (`.csv`, `.xlsx`, `.xls`), return headers, sample rows, stats & auto column mapping |
@@ -27,19 +27,19 @@ Interactive OpenAPI/Swagger UI will be served at `/api/docs` once Phase 2 is imp
 | `GET` | `/api/users/:id` | Admin, Operator | Customer detail + associated policies & accounts |
 | `GET` | `/api/users/export` | Admin | Export customers as CSV |
 
-## Policies (Tasks 1.3 & 1.4)
+## Policies
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
 | `GET` | `/api/policies` | Admin, Operator | Paginated, filtered policy listing (`q`, `carrierId`, `categoryId`, `startDate`, `endDate`, `status`, `sort`) |
-| `GET` | `/api/policies/search?username=<email>` | Admin, Operator | **Mandatory Task 1.3**: search policies by username (normalized email); optional `searchBy=firstName` |
-| `GET` | `/api/policies/aggregate/users` | Admin, Operator | **Mandatory Task 1.4**: MongoDB Aggregation Pipeline user-wise policy grouping (`$lookup`, `$unwind`, `$group`, `$project`, `$sort`) |
+| `GET` | `/api/policies/search?username=<email>` | Admin, Operator | Search policies by username (normalized email); optional `searchBy=firstName` |
+| `GET` | `/api/policies/aggregate/users` | Admin, Operator | MongoDB Aggregation Pipeline user-wise policy grouping (`$lookup`, `$unwind`, `$group`, `$project`, `$sort`) |
 | `GET` | `/api/policies/analytics/summary` | Admin, Operator | Dashboard KPIs, carrier/category distributions, expiry insights (Active, Expired, ≤30d, ≤60d, Missing) |
 | `GET` | `/api/policies/export` | Admin | Export filtered policies as CSV |
 | `GET` | `/api/policies/aggregate/users/export` | Admin | Export user-wise aggregation report as CSV |
 | `GET` | `/api/policies/filters/options` | Admin, Operator | Distinct carriers, categories, agents, states for UI filters |
 | `GET` | `/api/policies/:id` | Admin, Operator | Single policy detail with populated references |
 
-## System Monitoring (Task 2.1)
+## System Monitoring
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
 | `GET` | `/api/system/health` | Public | Lightweight service + MongoDB + scheduler + monitor health check |
@@ -47,10 +47,10 @@ Interactive OpenAPI/Swagger UI will be served at `/api/docs` once Phase 2 is imp
 | `GET` | `/api/system/metrics/stream` | Admin, Operator | Live SSE stream of CPU samples |
 | `GET` | `/api/system/restarts` | Admin, Operator | Paginated restart event history |
 
-## Scheduled Messages (Task 2.2)
+## Scheduled Messages
 | Method | Endpoint | Auth | Description |
 |---|---|---|---|
-| `POST` | `/api/messages/schedule` | Admin, Operator | **Mandatory Task 2.2**: schedule `{ message, day, time, timezone? }` |
+| `POST` | `/api/messages/schedule` | Admin, Operator | Schedule `{ message, day, time, timezone? }` |
 | `GET` | `/api/messages/scheduled` | Admin, Operator | Paginated scheduled jobs filtered by `status` |
 | `GET` | `/api/messages` | Admin, Operator | Paginated executed messages inserted into `messages` |
 | `PATCH` | `/api/messages/scheduled/:id/cancel` | Admin, Operator | Cancel a `Pending` scheduled job |

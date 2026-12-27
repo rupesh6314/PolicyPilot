@@ -96,7 +96,7 @@ function buildPolicyFilter(query) {
   return filter;
 }
 
-// Mandatory Task 1.3: GET /api/policies/search?username=<email>
+// GET /api/policies/search?username=<email>
 async function searchPoliciesByUsername(req, res, next) {
   try {
     const rawUsername = req.query.username !== undefined ? String(req.query.username).trim() : "";
@@ -193,7 +193,7 @@ async function searchPoliciesByUsername(req, res, next) {
   }
 }
 
-// Mandatory Task 1.4: GET /api/policies/aggregate/users (pure MongoDB Aggregation Pipeline)
+// GET /api/policies/aggregate/users (pure MongoDB Aggregation Pipeline)
 async function aggregatePoliciesByUser(req, res, next) {
   try {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);

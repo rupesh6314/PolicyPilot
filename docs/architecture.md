@@ -40,7 +40,7 @@ flowchart LR
   2. Resolve ObjectId references from an in-memory map per chunk (plus lookup of newly upserted IDs).
   3. Upsert/insert `Policy` records using `policyNumber` uniqueness so re-imports are safe and duplicates are accurately counted.
 - **Real progress updates (no fake timers):** The worker posts structured progress messages (`totalRows`, `processedRows`, `successfulRows`, `failedRows`, `duplicateRows`, `status`, `errors`) back to the parent thread via `parentPort.postMessage`, which updates `ImportJob` in MongoDB and broadcasts via an in-process `EventEmitter` to active SSE clients (`GET /api/import/jobs/:id/progress`).
-- **Configurable column mapping:** Accepts an optional JSON `columnMapping` field mapping uploaded column headers to database fields, defaulting to the standard assessment CSV mapping.
+- **Configurable column mapping:** Accepts an optional JSON `columnMapping` field mapping uploaded column headers to database fields, defaulting to the standard CSV column mapping.
 
 ### 2.2 Policy Search & MongoDB Aggregation
 - **Search (`GET /api/policies/search?username=<email>`):**
@@ -53,7 +53,7 @@ flowchart LR
   - Starts from `users` collection so users *with zero policies* are still represented accurately (`$lookup` with `preserveNullAndEmptyArrays: true`).
   - Zero in-memory JS grouping.
 
-### 2.3 Real-Time CPU Monitoring & Controlled Restart (Task 2.1)
+### 2.3 Real-Time CPU Monitoring & Controlled Restart
 - **Metric distinction (explicitly documented & exposed):**
   - **Primary monitored metric for restart policy:** **Overall host/system CPU utilization %** calculated from `os.cpus()` tick deltas (`idle` vs `total`) between consecutive monitoring intervals — matching standard multi-core PM2/server health monitoring.
   - **Also reported:** **Node.js process CPU utilization %** calculated from `process.cpuUsage()` deltas divided by elapsed wall-clock time (`hrtime.bigint()`) and normalized by CPU count (plus raw single-core % and RSS/heap memory).
@@ -66,7 +66,7 @@ flowchart LR
     4. If running standalone (no PM2) in dev/test, records status `"simulated_not_pm2_managed"` or `"cooldown_skipped"` truthfully, and exposes a pluggable `restartHandler` for deterministic unit testing.
   - Ring buffer keeps recent samples in memory for instant chart rendering over SSE (`GET /api/system/metrics/stream`).
 
-### 2.4 Durable Scheduled Message Insertion (Task 2.2)
+### 2.4 Durable Scheduled Message Insertion
 - **Separation of schedule vs. message:**
   - `POST /api/messages/schedule` validates `{ message, day, time, timezone? }` (default timezone: `Asia/Kolkata`).
   - Validates the timestamp is strictly in the future relative to current UTC time.
@@ -94,7 +94,7 @@ flowchart LR
 ## 3. Repository Layout
 
 ```text
-policy_Assessment/
+PolicyPilot/
 ├── docs/
 │   ├── dataset-analysis.md
 │   ├── architecture.md

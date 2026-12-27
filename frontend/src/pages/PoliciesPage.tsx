@@ -20,7 +20,7 @@ import { formatCurrency } from "@/utils/format";
 
 export function PoliciesPage() {
   const { user } = useAuth();
-  // Task 1.3 username/email lookup state
+  // Username/email lookup state
   const [usernameQuery, setUsernameQuery] = useState("");
   const [searchBy, setSearchBy] = useState<"email" | "firstName">("email");
   const [lookupResult, setLookupResult] = useState<{
@@ -130,7 +130,7 @@ export function PoliciesPage() {
         }
       />
 
-      {/* Task 1.3 Direct Username / Email Search Card */}
+      {/* Direct Username / Email Search Card */}
       <Card className="mb-6">
         <CardHeader
           title="Policy Lookup by Username (Email)"
